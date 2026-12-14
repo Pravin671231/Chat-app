@@ -1,19 +1,27 @@
-# Project Milestones – Real-Time Chat Application
+# Project Milestone & Issues – Real-Time Chat Application
 
-- **Total Milestones:** 5
-- **Project:** Real-Time Chat Application (MERN Stack)
-- **Technology:** React.js, Node.js, Express.js, Socket.IO, Tailwind CSS, React Icons, LocalStorage.
+* **Project:** Real-Time Chat Application (MERN Stack)
+* **Technology:** React.js, Node.js, Express.js, Socket.IO, Tailwind CSS, React Icons, LocalStorage.
+* **Architecture:** True Single-Page Application with Username Entry Modal
 
 ---
 
-## Milestone 1: Project Setup and Backend Configuration
+# 🏆 Milestone 1: Real-Time Chat Application – Complete Single-Page MVP
+
+**Status:** Open  
+**Total Issues:** 5  
+**Goal:** Build, integrate, test, and deploy a responsive, single-page real-time group chat application using React, Express, and Socket.IO with a centered modal for username entry and zero database/authentication overhead.
+
+---
+
+## Issue #1: Project Setup and Backend Configuration
 **Priority & Labels:** `priority:high`, `backend`, `setup`  
 **Dependencies:** None
 
 ### Description
 Set up the frontend and backend project structure. Configure the Express server and Socket.IO to support real-time communication between multiple devices.
 
-### Deliverables / Tasks
+### Tasks / Checklist
 - [ ] Create frontend using React.js and Vite.
 - [ ] Install and configure Tailwind CSS.
 - [ ] Install React Icons.
@@ -22,10 +30,10 @@ Set up the frontend and backend project structure. Configure the Express server 
 - [ ] Configure Express.js server.
 - [ ] Install and configure Socket.IO.
 - [ ] Configure CORS.
-- [ ] Create server health-check API.
+- [ ] Create server health-check API (`GET /api/health`).
 - [ ] Configure frontend-backend connection.
 
-### Completion Criteria
+### Acceptance Criteria
 - [ ] Frontend and backend must run successfully.
 - [ ] Express server must start without errors.
 - [ ] Socket.IO connection must work.
@@ -34,26 +42,26 @@ Set up the frontend and backend project structure. Configure the Express server 
 
 ---
 
-## Milestone 2: Username Entry Modal and User Management
+## Issue #2: Username Entry Modal and User Management
 **Priority & Labels:** `priority:high`, `frontend`, `backend`  
-**Dependencies:** Milestone 1
+**Dependencies:** Issue #1
 
 ### Description
 Implement username entry functionality via a centered modal overlay on the main single-page interface. Users must enter a valid username in the modal before unlocking and interacting with the chat room. Authentication and separate registration pages are not required.
 
-### Deliverables / Tasks
-- [ ] Create centered Username Entry Modal component (`UsernameModal.jsx`) with semi-transparent backdrop overlay.
-- [ ] Auto-focus username input field when modal opens.
+### Tasks / Checklist
+- [ ] Create centered Username Entry Modal component (`UsernameModal.jsx`) with a semi-transparent backdrop overlay (`bg-slate-900/50 backdrop-blur-sm`).
+- [ ] Auto-focus the username input field when the modal opens.
 - [ ] Add Join Chat button and support `Enter` key submission.
 - [ ] Prevent modal dismissal via backdrop clicks until a valid username is entered.
 - [ ] Validate empty usernames with inline error feedback.
 - [ ] Prevent duplicate usernames among connected users.
 - [ ] Store username in LocalStorage.
-- [ ] Register users through Socket.IO and smoothly close modal upon success.
+- [ ] Register users through Socket.IO and smoothly close the modal upon success.
 - [ ] Handle user connection and disconnection.
 - [ ] Restore saved username when appropriate or allow reopening the modal to change username.
 
-### Completion Criteria
+### Acceptance Criteria
 - [ ] Username entry modal renders automatically over the main chat page on initial load.
 - [ ] Users must enter a valid username to dismiss the modal and join.
 - [ ] Empty and duplicate active usernames must be rejected with clear modal feedback.
@@ -62,28 +70,28 @@ Implement username entry functionality via a centered modal overlay on the main 
 
 ---
 
-## Milestone 3: Real-Time Messaging Functionality
+## Issue #3: Real-Time Messaging Functionality
 **Priority & Labels:** `priority:high`, `frontend`, `backend`, `socket.io`  
-**Dependencies:** Milestone 1, Milestone 2
+**Dependencies:** Issue #1, Issue #2
 
 ### Description
 Implement real-time messaging functionality using Socket.IO. Connected users should be able to send and receive messages instantly through a shared chat room.
 
-### Deliverables / Tasks
-- [ ] Create message input component (disabled while username modal is open).
+### Tasks / Checklist
+- [ ] Create message input component (disabled while the username modal is open).
 - [ ] Create send message button.
 - [ ] Implement Enter key message sending.
-- [ ] Implement Socket.IO message sending event.
-- [ ] Implement message receiving event.
+- [ ] Implement Socket.IO message sending event (`message:send`).
+- [ ] Implement message receiving event (`message:receive`).
 - [ ] Display sender username.
 - [ ] Display message timestamp.
 - [ ] Display messages in chronological order.
 - [ ] Store temporary messages in backend memory.
-- [ ] Send recent message history to newly connected users.
+- [ ] Send recent message history (`chat:history`) to newly connected users.
 - [ ] Validate empty messages.
 - [ ] Display messages using differentiated chat bubbles (own vs. others).
 
-### Completion Criteria
+### Acceptance Criteria
 - [ ] Users can send messages successfully.
 - [ ] Messages must appear instantly on other connected devices.
 - [ ] Every message must display the sender's username.
@@ -93,26 +101,26 @@ Implement real-time messaging functionality using Socket.IO. Connected users sho
 
 ---
 
-## Milestone 4: Online Users and Join/Leave Notifications
+## Issue #4: Online Users and Join/Leave Notifications
 **Priority & Labels:** `priority:medium`, `frontend`, `backend`, `socket.io`  
-**Dependencies:** Milestone 1, Milestone 2
+**Dependencies:** Issue #1, Issue #2
 
 ### Description
 Implement online user tracking and notifications. Users should be able to see who is currently connected to the chat room.
 
-### Deliverables / Tasks
+### Tasks / Checklist
 - [ ] Create Online Users component with profile initials/avatars.
 - [ ] Display connected usernames.
 - [ ] Add green (`#16A34A`) online status indicator.
 - [ ] Display total online user count.
-- [ ] Implement online users broadcast event.
+- [ ] Implement online users broadcast event (`users:online`).
 - [ ] Display user joined notification.
-- [ ] Display user left notification.
+- [ ] Display user left notification (`user:leave`).
 - [ ] Remove disconnected users from the online list.
 - [ ] Update online users automatically.
 - [ ] Handle unexpected disconnections.
 
-### Completion Criteria
+### Acceptance Criteria
 - [ ] Online users must be displayed correctly.
 - [ ] Online user count must update automatically.
 - [ ] Newly connected users must appear in the list.
@@ -122,14 +130,14 @@ Implement online user tracking and notifications. Users should be able to see wh
 
 ---
 
-## Milestone 5: Single-Page Responsive UI, Integration and Testing
+## Issue #5: Single-Page Responsive UI, Integration and Testing
 **Priority & Labels:** `priority:high`, `frontend`, `testing`, `deployment`  
-**Dependencies:** Milestone 1, Milestone 2, Milestone 3, Milestone 4
+**Dependencies:** Issue #1, Issue #2, Issue #3, Issue #4
 
 ### Description
 Complete the true single-page chat application UI with the overlay modal, integrate all frontend and backend functionality, and test communication between multiple devices.
 
-### Deliverables / Tasks
+### Tasks / Checklist
 - [ ] Design the complete single-page chat interface (Base chat layer + Overlay modal layer) with no route changes.
 - [ ] Integrate `UsernameModal.jsx` overlay over the main chat view.
 - [ ] Integrate chat header (with app name, online count, and optional menu to clear local chat or reopen username modal).
@@ -146,7 +154,7 @@ Complete the true single-page chat application UI with the overlay modal, integr
 - [ ] Fix identified bugs.
 - [ ] Deploy frontend and backend.
 
-### Completion Criteria
+### Acceptance Criteria
 - [ ] Entire application renders on one single page without route changes.
 - [ ] Username modal opens over the chat layout and unlocks the UI upon valid entry.
 - [ ] The UI and modal are responsive on desktop, tablet, and mobile.
@@ -157,30 +165,22 @@ Complete the true single-page chat application UI with the overlay modal, integr
 
 ---
 
-## Milestone Summary
+## Milestone Progress Summary
 
-| Milestone | Title | Priority |
-| :--- | :--- | :--- |
-| **Milestone 1** | Project Setup and Backend Configuration | High |
-| **Milestone 2** | Username Entry Modal and User Management | High |
-| **Milestone 3** | Real-Time Messaging Functionality | High |
-| **Milestone 4** | Online Users and Join/Leave Notifications | Medium |
-| **Milestone 5** | Single-Page Responsive UI, Integration and Testing | High |
-
----
-
-## Milestone Execution Roadmap
-
-1. **Milestone 1 – Project Setup** *(Start first)*  
-   Configure frontend, backend and Socket.IO.
-2. **Milestone 2 – Username Modal & User Management**  
-   Implement modal-based username entry, validation, and Socket.IO connections.
-3. **Milestone 3 – Real-Time Messaging**  
-   Implement sending and receiving messages.
-4. **Milestone 4 – Online Users**  
-   Implement online status and notifications.
-5. **Milestone 5 – Single-Page Integration and Testing** *(Final)*  
-   Complete single-page UI + modal overlay, test across devices, and deploy.
+| Issue | Title | Priority | Dependencies |
+| :--- | :--- | :--- | :--- |
+| **#1** | Project Setup and Backend Configuration | High | None |
+| **#2** | Username Entry Modal and User Management | High | Issue #1 |
+| **#3** | Real-Time Messaging Functionality | High | Issue #1, #2 |
+| **#4** | Online Users and Join/Leave Notifications | Medium | Issue #1, #2 |
+| **#5** | Single-Page Responsive UI, Integration and Testing | High | Issue #1, #2, #3, #4 |
 
 ---
-*Total: 5 Project Milestones, ready to track in your project repository.*
+
+## Execution Order Within Milestone 1
+
+1. **Issue #1 – Project Setup** *(Start first)*: Configure frontend, backend, and Socket.IO.
+2. **Issue #2 – Username Modal & User Management**: Implement modal-based username entry, validation, and Socket.IO connections.
+3. **Issue #3 – Real-Time Messaging**: Implement sending and receiving messages.
+4. **Issue #4 – Online Users**: Implement online status and join/leave notifications.
+5. **Issue #5 – Single-Page Integration & Testing** *(Final)*: Complete single-page UI + modal overlay, test across devices, and deploy.
